@@ -173,6 +173,17 @@ namespace flow_desktop.Services
             await localCatalogDao.ReplaceAll(rows);
         }
         
+        private static SongSearchItem ToSongSearchItem(LocalCatalog song)
+        {
+            return new SongSearchItem
+            {
+                Id = song.SongId,
+                Title = song.SongTitle,
+                ArtistStr = song.SongArtistName,
+                AlbumArtUrl = song.AlbumArtUrl,
+            };
+        }
+        
         /// <summary>
         /// searches local db for songs.
         /// </summary>
@@ -180,6 +191,20 @@ namespace flow_desktop.Services
         {
             var isCatalogueEmpty = await localCatalogDao.IsEmpty();
             if (isCatalogueEmpty) return null;
+
+            // TODO rename to follow mobile's wildcard impl
+            var isRandomShortcut = query == "*";
+            if (isRandomShortcut)
+            {
+                List<LocalCatalog> allSongs = await localCatalogDao.GetAll();
+
+                var shuffledSongs = allSongs.ToArray();
+                Random.Shared.Shuffle(shuffledSongs);
+
+                return shuffledSongs
+                    .Select(ToSongSearchItem)
+                    .ToList();
+            }
 
             var normalizedQuery = SongSearchNormalizer.Normalize(query);
             if (string.IsNullOrWhiteSpace(normalizedQuery))
@@ -192,13 +217,7 @@ namespace flow_desktop.Services
             var mostListenedFirst = matches.OrderByDescending(song => song.ListenCount ?? 0);
 
             var searchItems = mostListenedFirst
-                .Select(song => new SongSearchItem
-                {
-                    Id = song.SongId,
-                    Title = song.SongTitle,
-                    ArtistStr = song.SongArtistName,
-                    AlbumArtUrl = song.AlbumArtUrl,
-                })
+                .Select(ToSongSearchItem)
                 .ToList();
 
             return searchItems;

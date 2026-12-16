@@ -75,5 +75,14 @@ namespace flow_desktop.Data
 
             return rowsWithRecency;
         }
+        
+        public async Task<List<LocalCatalog>> GetAll()
+        {
+            await using var db = new FlowDb();
+
+            var allSongs = await db.LocalCatalog.ToListAsync();
+
+            return allSongs;
+        }
     }
 }
