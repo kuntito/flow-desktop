@@ -30,6 +30,8 @@
             OnPlayLoadedSong="HandlePlayLoadedSong"
             OnPause="HandlePause"
             OnNext="HandleNext"
+            HasPreviousSong="{x:Bind HasPreviousSong, Mode=OneWay}"
+            OnPrev="HandlePrev"
         />
         <components:SongRepeatButton
             Size="{StaticResource AudioControlIconRippleSize}"

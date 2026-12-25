@@ -21,9 +21,22 @@ namespace flow_desktop.UI.Components;
 
 public sealed partial class PrevButton : UserControl
 {
+    public event EventHandler? OnPrev;
+
+    private void UpdateOpacity()
+    {
+        Opacity = IsEnabled ? 1.0 : 0.4;
+    }
+    
     public PrevButton()
     {
         InitializeComponent();
+        
+        UpdateOpacity();
+        IsEnabledChanged += (s, e) =>
+        {
+            UpdateOpacity();
+        };
 
         PointerEntered += (s, e) =>
         {
@@ -44,6 +57,9 @@ public sealed partial class PrevButton : UserControl
         RoutedEventArgs e
     )
     {
-
+        OnPrev?.Invoke(
+            this,
+            EventArgs.Empty
+        );
     }
 }

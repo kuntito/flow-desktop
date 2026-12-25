@@ -26,7 +26,10 @@
     <StackPanel
         Orientation="Horizontal"
     >
-        <components:PrevButton />
+        <components:PrevButton
+            IsEnabled="{x:Bind HasPreviousSong, Mode=OneWay}"
+            OnPrev="HandlePrev"
+        />
         <Border Width="{StaticResource LeftSpacing}" />
         <components:PlayPauseButton
             IsPlaying="{x:Bind IsPlaying, Mode=OneWay}"

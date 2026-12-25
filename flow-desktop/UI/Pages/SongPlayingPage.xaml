@@ -48,6 +48,8 @@
                 OnToggleRepeat="OnToggleRepeat"
                 OnResetRepeat="OnResetRepeat"
                 OnNext="OnNext"
+                HasPreviousSong="{x:Bind ViewModel.HasPreviousSong, Mode=OneWay, FallbackValue=False}"
+                OnPrev="OnPrev"
                 />
         </Border>
 

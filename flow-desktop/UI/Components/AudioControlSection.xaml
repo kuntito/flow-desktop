@@ -16,7 +16,7 @@
             PlayProgress="{x:Bind PlayProgress, Mode=OneWay}"
             OnSeekTo="HandleSeekTo"
             />
-        <Border Width="32" />
+        <Border Height="32" />
         <components:AudioControlButtons 
             ContainerWidth="{StaticResource AudioControlSectionWidth}"
             IsPlaying="{x:Bind IsPlaying, Mode=OneWay}"
@@ -26,6 +26,8 @@
             OnToggleRepeat="HandleToggleRepeat"
             OnResetRepeat="HandleResetRepeat"
             OnNext="HandleNext"
-            />
+            HasPreviousSong="{x:Bind HasPreviousSong, Mode=OneWay}"
+            OnPrev="HandlePrev"
+        />
     </StackPanel>
 </UserControl>

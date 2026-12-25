@@ -73,6 +73,9 @@ namespace flow_desktop.ViewModels
         public string ActivePlaylistName => _activePlaylist?.PlaylistName ?? "";
         public bool IsActivePlaylistAuto => _activePlaylist?.IsAuto ?? false;
         
+        private Song? _previousSong = null;
+        public bool HasPreviousSong => _previousSong != null;
+        
 
         public Action<string> SearchForSong => async (query) =>
         {
@@ -236,6 +239,20 @@ namespace flow_desktop.ViewModels
             await HandleNextSongPlay();
         }
         
+        public async Task PlayPreviousSong()
+        {
+            Song? snapshotPreviousSong = _previousSong;
+            if (snapshotPreviousSong == null) return;
+
+            _previousSong = null;
+            OnPropertyChanged(nameof(HasPreviousSong));
+
+            await HandleNextSongPlay(
+                prioritySongId: snapshotPreviousSong.Id,
+                savePreviousSong: false
+            );
+        }
+        
         private FlowPlaybackState _flowState = FlowPlaybackState.Idle;
         public FlowPlaybackState FlowState => _flowState;
 
@@ -369,7 +386,18 @@ namespace flow_desktop.ViewModels
         }
 
         private bool _isFetchingNextSong = false;
-        private async Task HandleNextSongPlay(int? prioritySongId = null)
+        /// <summary>
+        /// this decides what song gets played next.
+        /// it uses `NextSongManager` to decide what song.
+        ///
+        /// user can specify a song with `prioritySongId`.
+        ///
+        /// it remembers the previously loaded song by default.
+        /// </summary>
+        private async Task HandleNextSongPlay(
+            int? prioritySongId = null,
+            bool savePreviousSong = true
+        )
         {
             if (_isFetchingNextSong) return;
             _isFetchingNextSong = true;
@@ -394,6 +422,12 @@ namespace flow_desktop.ViewModels
                 {
                     UpdateFlowState(FlowPlaybackState.Error);
                     return;
+                }
+                
+                if (savePreviousSong)
+                {
+                    _previousSong = LoadedSong;
+                    OnPropertyChanged(nameof(HasPreviousSong));
                 }
 
                 await PlaySong(nextSong);

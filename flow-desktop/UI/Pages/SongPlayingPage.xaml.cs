@@ -69,4 +69,9 @@ public sealed partial class SongPlayingPage : Page
     {
         _ = ViewModel?.PlayNextSong();
     }
+    
+    private void OnPrev(object sender, EventArgs e)
+    {
+        _ = ViewModel?.PlayPreviousSong();
+    }
 }

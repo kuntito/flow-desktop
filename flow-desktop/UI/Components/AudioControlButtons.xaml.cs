@@ -56,7 +56,7 @@ public sealed partial class AudioControlButtons : UserControl
         DependencyProperty.Register(
             nameof(ContainerWidth),
             typeof(double),
-            typeof(SeekBar),
+            typeof(AudioControlButtons),
             new PropertyMetadata(0.0)
         );
 
@@ -70,7 +70,7 @@ public sealed partial class AudioControlButtons : UserControl
         DependencyProperty.Register(
             nameof(IsPlaying),
             typeof(bool),
-            typeof(PrevPlayPauseNextButtons),
+            typeof(AudioControlButtons),
             new PropertyMetadata(false)
         );
 
@@ -80,11 +80,30 @@ public sealed partial class AudioControlButtons : UserControl
         set => SetValue(IsPlayingProperty, value);
     }
 
+    public static readonly DependencyProperty HasPreviousSongProperty =
+        DependencyProperty.Register(
+            nameof(HasPreviousSong),
+            typeof(bool),
+            typeof(AudioControlButtons),
+            new PropertyMetadata(false)
+        );
+
+    public bool HasPreviousSong
+    {
+        get => (bool)GetValue(HasPreviousSongProperty);
+        set => SetValue(HasPreviousSongProperty, value);
+    }
 
 
+    public event EventHandler? OnPrev;
     public event EventHandler? OnPlayLoadedSong;
     public event EventHandler? OnPause;
     public event EventHandler? OnNext;
+    
+    private void HandlePrev(object sender, EventArgs e)
+    {
+        OnPrev?.Invoke(this, EventArgs.Empty);
+    }
     
 
     private void HandlePlayLoadedSong(object sender, EventArgs e)

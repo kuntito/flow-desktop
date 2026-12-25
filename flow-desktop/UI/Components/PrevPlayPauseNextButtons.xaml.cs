@@ -39,11 +39,29 @@ public sealed partial class PrevPlayPauseNextButtons : UserControl
         get => (bool)GetValue(IsPlayingProperty);
         set => SetValue(IsPlayingProperty, value);
     }
+    public static readonly DependencyProperty HasPreviousSongProperty =
+        DependencyProperty.Register(
+            nameof(HasPreviousSong),
+            typeof(bool),
+            typeof(PrevPlayPauseNextButtons),
+            new PropertyMetadata(false)
+        );
 
+    public bool HasPreviousSong
+    {
+        get => (bool)GetValue(HasPreviousSongProperty);
+        set => SetValue(HasPreviousSongProperty, value);
+    }
 
+    public event EventHandler? OnPrev;
     public event EventHandler? OnPlayLoadedSong;
     public event EventHandler? OnPause;
     public event EventHandler? OnNext;
+    
+    private void HandlePrev(object sender, EventArgs e)
+    {
+        OnPrev?.Invoke(this, EventArgs.Empty);
+    }
 
     private void HandlePlayLoadedSong(object sender, EventArgs e)
     {
