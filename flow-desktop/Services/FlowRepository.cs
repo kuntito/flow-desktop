@@ -184,6 +184,17 @@ namespace flow_desktop.Services
             };
         }
         
+        public async Task<List<SongSearchItem>> GetPlaylistSongs(List<int> songIds)
+        {
+            List<LocalCatalog> catalogItems = await localCatalogDao.GetBySongIds(songIds);
+
+            var playlistSongs = catalogItems
+                .Select(ToSongSearchItem)
+                .ToList();
+
+            return playlistSongs;
+        }
+        
         /// <summary>
         /// searches local db for songs.
         /// </summary>

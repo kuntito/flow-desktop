@@ -1,4 +1,5 @@
-﻿using flow_desktop.ViewModels;
+﻿using System;
+using flow_desktop.ViewModels;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
@@ -11,7 +12,7 @@ namespace flow_desktop.UI.Screens;
 /// <summary>
 /// lists the playlists.
 ///
-/// double-clicking one starts it,
+/// tapping one opens it, the play icon on hover starts it,
 /// and the back button returns to the home screen.
 /// </summary>
 public sealed partial class PlaylistsScreen : Page
@@ -44,10 +45,21 @@ public sealed partial class PlaylistsScreen : Page
         };
     }
     
-    private void OnPlaylistDoubleTapped(object sender, DoubleTappedRoutedEventArgs e)
+    private void OnPlaylistTapped(object sender, TappedRoutedEventArgs e)
     {
         var tappedElement = e.OriginalSource as FrameworkElement;
         var playlist = tappedElement?.DataContext as PlaylistItem;
+
+        if (playlist == null || ViewModel == null) return;
+
+        ViewModel.ViewPlaylist(playlist);
+        Frame.Navigate(typeof(ViewPlaylistScreen), ViewModel);
+    }
+
+    private void OnPlaylistPlay(object? sender, EventArgs e)
+    {
+        var playlistElement = sender as FrameworkElement;
+        var playlist = playlistElement?.DataContext as PlaylistItem;
 
         if (playlist == null) return;
 

@@ -8,39 +8,52 @@
     xmlns:components="using:flow_desktop.UI.Components"
     mc:Ignorable="d">
 
-    <StackPanel Orientation="Horizontal"
-                Spacing="16"
-                Height="48"
-                VerticalAlignment="Center"
-                HorizontalAlignment="Center"
-    >
-        <Grid Width="24"
-              Height="24"
-              VerticalAlignment="Center">
+    <Grid 
+        Background="Transparent">
+        <StackPanel Orientation="Horizontal"
+                    Spacing="16"
+                    Height="48"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+        >
+            <Grid Width="24"
+                  Height="24"
+                  VerticalAlignment="Center">
+                
+                <Image Source="{x:Bind IconFor(IsAuto), Mode=OneWay}"
+                       Width="24"
+                       Height="24"
+                       Visibility="{x:Bind IconVisibility(PlaylistId, ActivePlaylistId), Mode=OneWay}"
+                />
+                <components:AppSoundBars
+                    BarBrush="{StaticResource BrushTelli}"
+                    HorizontalAlignment="Center"
+                    Visibility="{x:Bind BarsVisibility(PlaylistId, ActivePlaylistId), Mode=OneWay}"
+                />
+            </Grid>
             
-            <Image Source="{x:Bind IconFor(IsAuto), Mode=OneWay}"
-                   Width="24"
-                   Height="24"
-                   Visibility="{x:Bind IconVisibility(PlaylistId, ActivePlaylistId), Mode=OneWay}"
+            <TextBlock Text="{x:Bind PlaylistName, Mode=OneWay}"
+                       FontSize="18"
+                       TextTrimming="CharacterEllipsis"
+                       TextAlignment="Center"
+                       VerticalAlignment="Center"
+                       Width="220"
             />
-            <components:AppSoundBars
-                BarBrush="{StaticResource BrushTelli}"
-                HorizontalAlignment="Center"
-                Visibility="{x:Bind BarsVisibility(PlaylistId, ActivePlaylistId), Mode=OneWay}"
-            />
-        </Grid>
-        
-        <TextBlock Text="{x:Bind PlaylistName, Mode=OneWay}"
-                   FontSize="18"
-                   TextTrimming="CharacterEllipsis"
-                   TextAlignment="Center"
-                   VerticalAlignment="Center"
-                   Width="220"
-        />
-        
-        <!-- balances the icon's weight, so the name sits centered -->
-        <Border Width="24"
-                Height="24"
-        />
-    </StackPanel>
+            
+            <Button x:Name="PlayButton"
+                    Width="24"
+                    Height="24"
+                    Padding="0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Opacity="0"
+                    Click="OnPlayClick"
+                    Tapped="OnPlayTapped"
+            >
+                <Image Source="ms-appx:///Assets/ic_play.png"
+                       Width="16"
+                       Height="16"/>
+            </Button>
+        </StackPanel>
+    </Grid>
 </UserControl>

@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="flow_desktop.UI.Components.LiPlaylistSong"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:components="using:flow_desktop.UI.Components"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid
+        ColumnSpacing="16"
+        Height="48"
+        VerticalAlignment="Center"
+    >
+        <Grid.ContextFlyout>
+            <MenuFlyout>
+                <MenuFlyoutItem
+                    Text="play next"
+                    Click="PlayNext"/>
+            </MenuFlyout>
+        </Grid.ContextFlyout>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <components:AlbumArtSLI
+            Grid.Column="0"/>
+
+        <components:SongTitleAndArtistSLI
+            Grid.Column="1"
+            SongTitle="{x:Bind SongTitle, Mode=OneWay}"
+            ArtistStr="{x:Bind ArtistStr, Mode=OneWay}"/>
+
+        <Button
+            Grid.Column="2"
+            Width="40"
+            Height="40"
+            Padding="0"
+            CornerRadius="20"
+            Background="Transparent"
+            BorderThickness="0"
+            Click="Include">
+            <Grid>
+                <Image
+                    x:Name="IncludeIcon"
+                    Source="ms-appx:///Assets/ic_queue_song.png"
+                    Width="24"
+                    Height="24"/>
+                <!-- TODO replace with an ic_queued_text png. -->
+                <TextBlock
+                    x:Name="QueuedText"
+                    Text="queued"
+                    FontSize="9"
+                    CharacterSpacing="-50"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Visibility="Collapsed"/>
+            </Grid>
+        </Button>
+
+    </Grid>
+</UserControl>

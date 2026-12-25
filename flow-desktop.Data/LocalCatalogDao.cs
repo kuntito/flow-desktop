@@ -51,6 +51,17 @@ namespace flow_desktop.Data
             return catalogItem;
         }
         
+        public async Task<List<LocalCatalog>> GetBySongIds(List<int> songIds)
+        {
+            await using var db = new FlowDb();
+
+            var catalogItems = await db.LocalCatalog
+                .Where(item => songIds.Contains(item.SongId))
+                .ToListAsync();
+
+            return catalogItems;
+        }
+        
         public async Task SetRecency(int songId, long recency)
         {
             await using var db = new FlowDb();

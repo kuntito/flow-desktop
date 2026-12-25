@@ -27,7 +27,7 @@
                   Padding="16,0"
                   ItemsSource="{x:Bind ViewModel.Playlists, Mode=OneWay}"
                   Visibility="{x:Bind VisibleWhenFalse(ViewModel.IsLoadingPlaylists), Mode=OneWay}"
-                  DoubleTapped="OnPlaylistDoubleTapped"
+                  Tapped="OnPlaylistTapped"
         >
             <ListView.ItemContainerStyle>
                 <Style TargetType="ListViewItem">
@@ -43,6 +43,7 @@
                         IsAuto="{x:Bind IsAuto}"
                         PlaylistId="{x:Bind PlaylistId}"
                         ActivePlaylistId="{Binding ViewModel.ActivePlaylistId, ElementName=PageRoot}"
+                        OnPlay="OnPlaylistPlay"
                     >
                         <components:LiPlaylist.ContextFlyout>
                             <MenuFlyout Opening="OnPlaylistMenuOpening">

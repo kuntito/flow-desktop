@@ -1,6 +1,8 @@
 ﻿using System;
+using Microsoft.UI.Input;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 
@@ -94,9 +96,37 @@ public sealed partial class LiPlaylist : UserControl
             : Visibility.Collapsed;
     }
     
+    public event EventHandler? OnPlay;
+
+    private void OnPlayClick(object sender, RoutedEventArgs e)
+    {
+        OnPlay?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void OnPlayTapped(object sender, TappedRoutedEventArgs e)
+    {
+        e.Handled = true;
+    }
+    
     
     public LiPlaylist()
     {
         InitializeComponent();
+        
+        PointerEntered += (s, e) =>
+        {
+            PlayButton.Opacity = 1;
+            ProtectedCursor = InputSystemCursor.Create(
+                InputSystemCursorShape.Hand
+            );
+        };
+
+        PointerExited += (s, e) =>
+        {
+            PlayButton.Opacity = 0;
+            ProtectedCursor = InputSystemCursor.Create(
+                InputSystemCursorShape.Arrow
+            );
+        };
     }
 }

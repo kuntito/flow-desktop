@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="flow_desktop.UI.Screens.ViewPlaylistScreen"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:components="using:flow_desktop.UI.Components"
+    xmlns:models="using:flow_desktop.Models"
+    mc:Ignorable="d">
+    <Grid
+        Background="{StaticResource BrushKDB}"
+    >
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <components:TopBarViewPlaylistScreen
+            x:Name="TopBar"
+            Grid.Row="0"
+            PlaylistName="{x:Bind ViewModel.PlaylistInViewName, Mode=OneWay, FallbackValue=''}"
+            IsAuto="{x:Bind ViewModel.IsPlaylistInViewAuto, Mode=OneWay, FallbackValue=False}"
+        />
+        
+        <ListView Grid.Row="1"
+                  Padding="16,0"
+                  Width="480"
+                  HorizontalAlignment="Center"
+                  ItemsSource="{x:Bind ViewModel.PlaylistInViewSongs, Mode=OneWay}"
+        >
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="Margin" Value="8,0,0,8"/>
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                </Style>
+            </ListView.ItemContainerStyle>
+
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="models:SongSearchItem">
+                    <components:LiPlaylistSong
+                        SongTitle="{x:Bind Title}"
+                        ArtistStr="{x:Bind ArtistStr}"
+                        OnPlayNext="OnPlayNext"
+                        OnInclude="OnInclude"
+                    />
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>

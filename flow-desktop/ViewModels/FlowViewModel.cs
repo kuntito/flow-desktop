@@ -73,6 +73,32 @@ namespace flow_desktop.ViewModels
         public string ActivePlaylistName => _activePlaylist?.PlaylistName ?? "";
         public bool IsActivePlaylistAuto => _activePlaylist?.IsAuto ?? false;
         
+        private PlaylistItem? _playlistInView = null;
+        public string PlaylistInViewName => _playlistInView?.Name ?? "";
+        public bool IsPlaylistInViewAuto => _playlistInView?.IsAuto ?? false;
+        
+        private List<SongSearchItem> _playlistInViewSongs = new();
+        public List<SongSearchItem> PlaylistInViewSongs => _playlistInViewSongs;
+        
+        // TODO verify you don't see a previous playlist's songs when you switch playlists quickly.
+        private async Task LoadPlaylistInViewSongs(PlaylistItem playlist)
+        {
+            _playlistInViewSongs = new List<SongSearchItem>();
+            OnPropertyChanged(nameof(PlaylistInViewSongs));
+
+            _playlistInViewSongs = await _flowRepo.GetPlaylistSongs(playlist.SongIds);
+            OnPropertyChanged(nameof(PlaylistInViewSongs));
+        }
+
+        public void ViewPlaylist(PlaylistItem playlist)
+        {
+            _playlistInView = playlist;
+            OnPropertyChanged(nameof(PlaylistInViewName));
+            OnPropertyChanged(nameof(IsPlaylistInViewAuto));
+            
+            _ = LoadPlaylistInViewSongs(playlist);
+        }
+        
         private Song? _previousSong = null;
         public bool HasPreviousSong => _previousSong != null;
         
